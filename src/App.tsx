@@ -1,4 +1,4 @@
-import { useState, useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import { BrowserRouter, Routes, Route, useParams } from 'react-router-dom'
 import {
   Chart as ChartJS,
@@ -12,7 +12,7 @@ import {
   PointElement,
 } from 'chart.js'
 import { Pie, Line } from 'react-chartjs-2'
-import type { Olympic, Participation } from './models/olympic'
+import { useDate, calculateTotalMedals, calculateTotalAthletes } from './hooks/useData'
 
 ChartJS.register(
   ArcElement,
@@ -25,155 +25,13 @@ ChartJS.register(
   PointElement,
 )
 
-// Anti-pattern 1 — Données hardcodées dans le composant — idéalement : hook ou module séparé.
-const olympicsData: Olympic[] = [
-  {
-    id: 1,
-    country: 'États-Unis',
-    participations: [
-      { id: 1, year: 2020, city: 'Tokyo', medalsCount: 113, athleteCount: 613 },
-      { id: 2, year: 2016, city: 'Rio', medalsCount: 121, athleteCount: 555 },
-      {
-        id: 3,
-        year: 2012,
-        city: 'Londres',
-        medalsCount: 104,
-        athleteCount: 530,
-      },
-      { id: 4, year: 2008, city: 'Pékin', medalsCount: 112, athleteCount: 596 },
-      {
-        id: 5,
-        year: 2004,
-        city: 'Athènes',
-        medalsCount: 101,
-        athleteCount: 533,
-      },
-    ],
-  },
-  {
-    id: 2,
-    country: 'Chine',
-    participations: [
-      { id: 6, year: 2020, city: 'Tokyo', medalsCount: 88, athleteCount: 431 },
-      { id: 7, year: 2016, city: 'Rio', medalsCount: 70, athleteCount: 413 },
-      {
-        id: 8,
-        year: 2012,
-        city: 'Londres',
-        medalsCount: 88,
-        athleteCount: 396,
-      },
-      { id: 9, year: 2008, city: 'Pékin', medalsCount: 100, athleteCount: 639 },
-      {
-        id: 10,
-        year: 2004,
-        city: 'Athènes',
-        medalsCount: 63,
-        athleteCount: 407,
-      },
-    ],
-  },
-  {
-    id: 3,
-    country: 'Japon',
-    participations: [
-      { id: 11, year: 2020, city: 'Tokyo', medalsCount: 58, athleteCount: 582 },
-      { id: 12, year: 2016, city: 'Rio', medalsCount: 41, athleteCount: 338 },
-      {
-        id: 13,
-        year: 2012,
-        city: 'Londres',
-        medalsCount: 38,
-        athleteCount: 293,
-      },
-      { id: 14, year: 2008, city: 'Pékin', medalsCount: 25, athleteCount: 351 },
-      {
-        id: 15,
-        year: 2004,
-        city: 'Athènes',
-        medalsCount: 37,
-        athleteCount: 312,
-      },
-    ],
-  },
-  {
-    id: 4,
-    country: 'Grande-Bretagne',
-    participations: [
-      { id: 16, year: 2020, city: 'Tokyo', medalsCount: 65, athleteCount: 376 },
-      { id: 17, year: 2016, city: 'Rio', medalsCount: 67, athleteCount: 366 },
-      {
-        id: 18,
-        year: 2012,
-        city: 'Londres',
-        medalsCount: 65,
-        athleteCount: 541,
-      },
-      { id: 19, year: 2008, city: 'Pékin', medalsCount: 51, athleteCount: 312 },
-      {
-        id: 20,
-        year: 2004,
-        city: 'Athènes',
-        medalsCount: 30,
-        athleteCount: 264,
-      },
-    ],
-  },
-  {
-    id: 5,
-    country: 'France',
-    participations: [
-      { id: 21, year: 2020, city: 'Tokyo', medalsCount: 33, athleteCount: 378 },
-      { id: 22, year: 2016, city: 'Rio', medalsCount: 42, athleteCount: 401 },
-      {
-        id: 23,
-        year: 2012,
-        city: 'Londres',
-        medalsCount: 34,
-        athleteCount: 330,
-      },
-      { id: 24, year: 2008, city: 'Pékin', medalsCount: 41, athleteCount: 323 },
-      {
-        id: 25,
-        year: 2004,
-        city: 'Athènes',
-        medalsCount: 33,
-        athleteCount: 308,
-      },
-    ],
-  },
-]
-
 // Anti-pattern 2 — Composant incohérent avec le nom du fichier (ex. Home dans App.tsx).
 const Home: FC = () => {
-  const [data, setData] = useState<Olympic[] | null>(null)
-
-  // Anti-pattern 4 — useEffect avec logique lourde dans le composant — idéalement : custom hook ou librairie de fetching de données (ex. react-query).
-  // De plus en mode développement, le "strict mode" de React est activé, ce qui va éxecuter ce code 2
-  // Pour aller plus loin : https://react.dev/learn/you-might-not-need-an-effect
-  useEffect(() => {
-    // Anti-pattern 5 — console.log à retirer.
-    console.log('Loading data...')
-    setTimeout(() => {
-      setData(olympicsData)
-      // Anti-pattern 5 — console.log à retirer.
-      console.log('Data loaded:', olympicsData)
-    }, 500)
-  }, [])
-
-  // Anti-pattern 6 — Logique métier complexe directement dans le composant
-  const calculateTotalMedals = (country: Olympic) => {
-    return country.participations.reduce(
-      (sum: number, p: Participation) => sum + p.medalsCount,
-      0,
-    )
-  }
-
-  const totalParticipatingCountries = data ? data.length : 0
+  const { data, isLoading } = useDate()
+  const totalParticipatingCountries = data.length
   const totalGamesEditions = 5
 
-  // Anti-pattern 7 — État de chargement dérivé des données au lieu d'un état dédié (loading/error).
-  if (!data) {
+  if (isLoading) {
     return <div>Chargement...</div>
   }
 
@@ -264,27 +122,21 @@ const Home: FC = () => {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const Country: FC = () => {
   const { id } = useParams()
+  const { data, isLoading } = useDate()
 
-  // Anti-pattern 5 — console.log à retirer.
-  console.log('Loading country with id:', id)
-  const country = olympicsData.find((c) => c.id === Number(id))
+  if (isLoading) {
+    return <div>Chargement...</div>
+  }
 
-  // Anti-pattern 5 — console.log à retirer.
-  console.log('Country loaded:', country)
+  const country = data.find((c) => c.id === Number(id))
 
   // Anti-pattern 7 — Gestion d'erreur minimale en attendant la page not-found dédiée.
   if (!country) {
     return <div>Pays introuvable</div>
   }
 
-  const totalMedals = country.participations.reduce(
-    (sum: number, p: Participation) => sum + p.medalsCount,
-    0,
-  )
-  const totalAthletes = country.participations.reduce(
-    (sum: number, p: Participation) => sum + p.athleteCount,
-    0,
-  )
+  const totalMedals = calculateTotalMedals(country)
+  const totalAthletes = calculateTotalAthletes(country)
   const totalParticipations = country.participations.length
 
   // Anti-pattern 10 — Préparation des données du graphique dans le composant — extraire dans une fonction ou un hook pour séparer UI et logique. https://react.dev/learn/thinking-in-react
