@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom"
+import { Navigate, useParams } from "react-router-dom"
 import { calculateTotalAthletes, calculateTotalMedals, useDate } from "../hooks/useData"
 import { Line } from "react-chartjs-2"
 import {
@@ -10,6 +10,8 @@ import {
   LineElement,
   PointElement,
 } from 'chart.js'
+import { StatusMessage } from "../components/StatusMessage"
+import { LinkButton } from "../components/LinkButton"
 
 ChartJS.register(
   Tooltip,
@@ -23,15 +25,12 @@ export const Country = () => {
   const { id } = useParams()
   const { data, isLoading } = useDate()
 
-  if (isLoading) {
-    return <div>Chargement...</div>
-  }
+  if (isLoading) return <StatusMessage>Chargement...</StatusMessage>
 
   const country = data.find((c) => c.id === Number(id))
 
-  // Anti-pattern 7 — Gestion d'erreur minimale en attendant la page not-found dédiée.
   if (!country) {
-    return <div>Pays introuvable</div>
+    return <Navigate to="/not-found" replace />
   }
 
   const totalMedals = calculateTotalMedals(country)
@@ -84,8 +83,12 @@ export const Country = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <main className="min-h-screen p-8">
       <div className="max-w-6xl mx-auto">
+        <div className="mb-8">
+          <LinkButton to="/">Retour</LinkButton>
+        </div>
+
         <h1 className="text-4xl font-bold mb-8">{country.country}</h1>
 
         {/* Anti-pattern 8 — Cartes dupliquées avec Home — extraire en composant réutilisable (Indicator.tsx). */}
@@ -116,6 +119,6 @@ export const Country = () => {
           <p>Données des 5 dernières éditions des Jeux Olympiques</p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

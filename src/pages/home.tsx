@@ -9,6 +9,7 @@ import {
   type ChartEvent,
   type ActiveElement,
 } from 'chart.js'
+import { StatusMessage } from "../components/StatusMessage"
 
 ChartJS.register(
   ArcElement,
@@ -21,11 +22,6 @@ export const Home = () => {
   const { data, isLoading } = useDate()
   const totalParticipatingCountries = data.length
   const totalGamesEditions = 5
-
-  if (isLoading) {
-    return <div>Chargement...</div>
-  }
-
   const chartData = {
     labels: data.map((d) => d.country),
     datasets: [
@@ -79,8 +75,11 @@ export const Home = () => {
     },
   }
 
+  if (isLoading) return <StatusMessage>Chargement...</StatusMessage>
+  if (data.length === 0) return <StatusMessage>Aucune donnée</StatusMessage>
+
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <main className="min-h-screen p-8">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-4xl font-bold mb-8">
           Historique des Jeux Olympiques - TéléSport
@@ -119,6 +118,6 @@ export const Home = () => {
           <p>Cliquez sur un pays pour voir ses détails</p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
