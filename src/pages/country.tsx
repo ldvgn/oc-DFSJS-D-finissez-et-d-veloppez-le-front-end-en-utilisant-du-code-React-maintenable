@@ -1,26 +1,11 @@
 import { Navigate, useParams } from "react-router-dom"
 import { calculateTotalAthletes, calculateTotalMedals, useDate } from "../hooks/useData"
-import { Line } from "react-chartjs-2"
-import {
-  Chart as ChartJS,
-  Tooltip,
-  Legend,
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-} from 'chart.js'
 import { StatusMessage } from "../components/StatusMessage"
 import { LinkButton } from "../components/LinkButton"
+import { Header } from "../components/Header"
+import { Indicator } from "../components/Indicator"
+import { Chart } from "../components/Chart"
 
-ChartJS.register(
-  Tooltip,
-  Legend,
-  CategoryScale,
-  LinearScale,
-  LineElement,
-  PointElement,
-)
 export const Country = () => {
   const { id } = useParams()
   const { data, isLoading } = useDate()
@@ -37,7 +22,6 @@ export const Country = () => {
   const totalAthletes = calculateTotalAthletes(country)
   const totalParticipations = country.participations.length
 
-  // Anti-pattern 10 — Préparation des données du graphique dans le composant — extraire dans une fonction ou un hook pour séparer UI et logique. https://react.dev/learn/thinking-in-react
   const evolutionData = {
     labels: country.participations.map((p) => p.year.toString()),
     datasets: [
@@ -51,37 +35,6 @@ export const Country = () => {
     ],
   }
 
-  const evolutionOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        position: 'top' as const,
-        labels: {
-          color: 'white',
-        },
-      },
-    },
-    scales: {
-      y: {
-        ticks: {
-          color: 'white',
-        },
-        grid: {
-          color: 'rgba(255, 255, 255, 0.1)',
-        },
-      },
-      x: {
-        ticks: {
-          color: 'white',
-        },
-        grid: {
-          color: 'rgba(255, 255, 255, 0.1)',
-        },
-      },
-    },
-  }
-
   return (
     <main className="min-h-screen p-8">
       <div className="max-w-6xl mx-auto">
@@ -89,32 +42,14 @@ export const Country = () => {
           <LinkButton to="/">Retour</LinkButton>
         </div>
 
-        <h1 className="text-4xl font-bold mb-8">{country.country}</h1>
+        <Header title={country.country} />
 
-        {/* Anti-pattern 8 — Cartes dupliquées avec Home — extraire en composant réutilisable (Indicator.tsx). */}
-        <div className="mb-2">
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg mb-2">
-            <h3 className="text-xl font-semibold mb-2">Participations</h3>
-            <p className="text-4xl font-bold text-blue-400">
-              {totalParticipations}
-            </p>
-          </div>
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg mb-2">
-            <h3 className="text-xl font-semibold mb-2">Total médailles</h3>
-            <p className="text-4xl font-bold text-yellow-400">{totalMedals}</p>
-          </div>
-          <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
-            <h3 className="text-xl font-semibold mb-2">Total athlètes</h3>
-            <p className="text-4xl font-bold text-green-400">{totalAthletes}</p>
-          </div>
+        <div className="space-y-2">
+          <Indicator label="Participations" value={totalParticipations} color="blue" />
+          <Indicator label="Total médailles" value={totalMedals} color="yellow" />
+          <Indicator label="Total athlètes" value={totalAthletes} color="green" />
+          <Chart type="line" data={evolutionData} />
         </div>
-
-        <div className="bg-gray-800 p-8 rounded-lg shadow-xl">
-          <div style={{ height: '400px' }}>
-            <Line data={evolutionData} options={evolutionOptions} />
-          </div>
-        </div>
-
         <div className="text-sm text-gray-400">
           <p>Données des 5 dernières éditions des Jeux Olympiques</p>
         </div>
