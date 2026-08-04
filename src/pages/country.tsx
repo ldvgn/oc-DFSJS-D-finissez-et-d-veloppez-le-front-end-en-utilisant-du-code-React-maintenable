@@ -1,5 +1,5 @@
 import { Navigate, useParams } from "react-router-dom"
-import { calculateTotalAthletes, calculateTotalMedals, useDate } from "../hooks/useData"
+import { calculateTotalAthletes, calculateTotalMedals, useData } from "../hooks/useData"
 import { StatusMessage } from "../components/StatusMessage"
 import { LinkButton } from "../components/LinkButton"
 import { Header } from "../components/Header"
@@ -8,7 +8,7 @@ import { Chart } from "../components/Chart"
 
 export const Country = () => {
   const { id } = useParams()
-  const { data, isLoading } = useDate()
+  const { data, isLoading } = useData()
 
   if (isLoading) return <StatusMessage>Chargement...</StatusMessage>
 

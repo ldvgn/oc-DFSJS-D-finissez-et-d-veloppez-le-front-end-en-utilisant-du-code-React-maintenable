@@ -124,7 +124,7 @@ const olympicsData: Olympic[] = [
  * 
  * @returns La liste des pays avec leurs participations et l'état de chargement
  */
-export function useDate() {
+export function useData() {
 
   const [data, setData] = useState<Olympic[]>([])
   const [isLoading, setIsLoading] = useState(true)

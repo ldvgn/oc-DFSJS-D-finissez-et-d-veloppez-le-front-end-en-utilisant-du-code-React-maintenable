@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import { calculateTotalMedals, useDate } from "../hooks/useData"
+import { calculateTotalMedals, useData } from "../hooks/useData"
 import type { ChartEvent, ActiveElement } from 'chart.js'
 import { StatusMessage } from "../components/StatusMessage"
 import { Header } from "../components/Header"
@@ -8,7 +8,7 @@ import { Chart } from "../components/Chart"
 
 export const Home = () => {
   const navigate = useNavigate()
-  const { data, isLoading } = useDate()
+  const { data, isLoading } = useData()
   const totalParticipatingCountries = data.length
   const totalGamesEditions = 5
 
