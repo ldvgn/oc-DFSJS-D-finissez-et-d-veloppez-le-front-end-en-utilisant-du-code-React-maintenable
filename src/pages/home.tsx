@@ -54,7 +54,7 @@ export const Home = () => {
   if (isLoading) return <StatusMessage>Chargement...</StatusMessage>
   if (data.length === 0) return <StatusMessage>Aucune donnée</StatusMessage>
   return (
-    <main className="min-h-screen p-8">
+    <main className="min-h-screen p-8 text-center">
       <div className="max-w-6xl mx-auto">
         <Header
           title="Historique des Jeux Olympiques - TéléSport"
@@ -65,8 +65,10 @@ export const Home = () => {
         />
 
         <div className="space-y-2">
-          <Indicator label="Pays participants" value={totalParticipatingCountries} color="blue" className="text-center" />
-          <Indicator label="Éditions des JO" value={totalGamesEditions} color="green" className="text-center" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <Indicator label="Pays participants" value={totalParticipatingCountries} color="blue" />
+            <Indicator label="Éditions des JO" value={totalGamesEditions} color="green" />
+          </div>
           <Chart type="pie" data={chartData} onClick={handleChartClick} />
         </div>
         <div className="text-sm text-gray-400">

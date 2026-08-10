@@ -4,11 +4,12 @@ type HeaderProps = {
   eyebrow?: ReactNode
   title: string
   description?: string
+  className?: string
 }
 
-export const Header = ({ eyebrow, title, description }: HeaderProps) => {
+export const Header = ({ eyebrow, title, description, className }: HeaderProps) => {
   return (
-    <header>
+    <header className={className}>
       {eyebrow}
       <h1 className="text-4xl font-bold mb-8">{title}</h1>
       {description && (
