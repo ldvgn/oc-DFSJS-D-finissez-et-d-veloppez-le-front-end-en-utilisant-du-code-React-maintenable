@@ -64,27 +64,29 @@ npm run lint
 oc-DFSJS-D-finissez-et-d-veloppez-le-front-end-en-utilisant-du-code-React-maintenable/
 ├── public/             # Static public assets
 ├── src/
-│   ├── components/         # Dumb components
-│   │   ├── Chart.tsx       # Generic chart wrapper
-│   │   ├── Header.tsx      # Reusable page header
-│   │   └── Indicator.tsx   # Reusable KPI card
-│   ├── hooks/              # Single access point to the data
-│   │   └── useData.ts      # Centralizes Olympic data + loading state
-│   ├── models/             # TypeScript models
-│   │   └── olympic.ts      # Olympic & Participation interfaces
-│   ├── pages/              # Smart components (fetch data via hooks)
-│   │   ├── country.tsx     # Detail page for a country
-│   │   ├── home.tsx        # Home page
-│   │   └── not-found.tsx   # Error page
-│   ├── App.tsx             # Main application component
-│   ├── main.tsx            # React entry point
-│   └── index.css           # Global styles
-├── index.html              # Main HTML page
-├── package.json            # Project dependencies
-├── tsconfig.json           # TypeScript configuration
-├── vite.config.ts          # Vite configuration
-├── tailwind.config.js      # Tailwind CSS configuration
-└── .eslintrc.cjs           # ESLint configuration
+│   ├── components/             # Dumb components
+│   │   ├── Chart.tsx           # Generic chart wrapper
+│   │   ├── Header.tsx          # Reusable page header
+│   │   ├── Indicator.tsx       # Reusable KPI card
+│   │   ├── LinkButton.tsx      # Reusable Button
+│   │   └── StatusMessage.tsx   # Reusable status message wrapper
+│   ├── hooks/                  # Single access point to the data
+│   │   └── useData.ts          # Centralizes Olympic data + loading state
+│   ├── models/                 # TypeScript models
+│   │   └── olympic.ts          # Olympic & Participation interfaces
+│   ├── pages/                  # Smart components (fetch data via hooks)
+│   │   ├── country.tsx         # Detail page for a country
+│   │   ├── home.tsx            # Home page
+│   │   └── not-found.tsx       # Error page
+│   ├── App.tsx                 # Main application component
+│   ├── main.tsx                # React entry point
+│   └── index.css               # Global styles
+├── index.html                  # Main HTML page
+├── package.json                # Project dependencies
+├── tsconfig.json               # TypeScript configuration
+├── vite.config.ts              # Vite configuration
+├── tailwind.config.js          # Tailwind CSS configuration
+└── .eslintrc.cjs               # ESLint configuration
 ```
 
 ## 🔧 Tech Stack
