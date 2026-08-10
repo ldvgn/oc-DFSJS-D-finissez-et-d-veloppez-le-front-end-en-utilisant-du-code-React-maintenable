@@ -20,8 +20,8 @@ Interactive web application to visualize historical performance data of countrie
 Clone the repository:
 
 ```bash
-git clone https://github.com/openclassrooms/p2-dfsjs.git
-cd p2-dfsjs
+git clone https://github.com/ldvgn/oc-DFSJS-D-finissez-et-d-veloppez-le-front-end-en-utilisant-du-code-React-maintenable.git
+cd oc-DFSJS-D-finissez-et-d-veloppez-le-front-end-en-utilisant-du-code-React-maintenable
 ```
 
 Install dependencies:
@@ -61,18 +61,32 @@ npm run lint
 ## 📁 Project Structure
 
 ```
-p2-dfsjs/
-├── public/              # Static public assets
+oc-DFSJS-D-finissez-et-d-veloppez-le-front-end-en-utilisant-du-code-React-maintenable/
+├── public/             # Static public assets
 ├── src/
-│   ├── App.tsx         # Main application component
-│   ├── main.tsx        # React entry point
-│   └── index.css       # Global styles
-├── index.html          # Main HTML page
-├── package.json        # Project dependencies
-├── tsconfig.json       # TypeScript configuration
-├── vite.config.ts      # Vite configuration
-├── tailwind.config.js  # Tailwind CSS configuration
-└── .eslintrc.cjs       # ESLint configuration
+│   ├── components/             # Dumb components
+│   │   ├── Chart.tsx           # Generic chart wrapper
+│   │   ├── Header.tsx          # Reusable page header
+│   │   ├── Indicator.tsx       # Reusable KPI card
+│   │   ├── LinkButton.tsx      # Reusable Button
+│   │   └── StatusMessage.tsx   # Reusable status message wrapper
+│   ├── hooks/                  # Single access point to the data
+│   │   └── useData.ts          # Centralizes Olympic data + loading state
+│   ├── models/                 # TypeScript models
+│   │   └── olympic.ts          # Olympic & Participation interfaces
+│   ├── pages/                  # Smart components (fetch data via hooks)
+│   │   ├── country.tsx         # Detail page for a country
+│   │   ├── home.tsx            # Home page
+│   │   └── not-found.tsx       # Error page
+│   ├── App.tsx                 # Main application component
+│   ├── main.tsx                # React entry point
+│   └── index.css               # Global styles
+├── index.html                  # Main HTML page
+├── package.json                # Project dependencies
+├── tsconfig.json               # TypeScript configuration
+├── vite.config.ts              # Vite configuration
+├── tailwind.config.js          # Tailwind CSS configuration
+└── .eslintrc.cjs               # ESLint configuration
 ```
 
 ## 🔧 Tech Stack

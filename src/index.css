@@ -4,3 +4,9 @@
 html {
   font-family: 'Inter Variable', sans-serif;
 }
+
+@layer base {
+  body {
+    @apply bg-gray-900 text-white
+  }
+}
