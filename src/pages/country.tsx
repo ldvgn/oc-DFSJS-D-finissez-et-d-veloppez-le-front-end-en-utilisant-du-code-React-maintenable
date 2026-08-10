@@ -42,12 +42,14 @@ export const Country = () => {
           <LinkButton to="/">Retour</LinkButton>
         </div>
 
-        <Header title={country.country} />
+        <Header title={country.country} className="text-center" />
 
         <div className="space-y-2">
-          <Indicator label="Participations" value={totalParticipations} color="blue" />
-          <Indicator label="Total médailles" value={totalMedals} color="yellow" />
-          <Indicator label="Total athlètes" value={totalAthletes} color="green" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+            <Indicator label="Participations" value={totalParticipations} color="blue" />
+            <Indicator label="Total médailles" value={totalMedals} color="yellow" />
+            <Indicator label="Total athlètes" value={totalAthletes} color="green" />
+          </div>
           <Chart type="line" data={evolutionData} />
         </div>
         <div className="text-sm text-gray-400">
